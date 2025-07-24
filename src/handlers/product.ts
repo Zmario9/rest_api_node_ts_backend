@@ -1,30 +1,52 @@
 import { Request, Response } from "express";
-import { check, validationResult } from "express-validator"
+import { validationResult } from "express-validator"
 import Product from "../models/Product.model";
 
 export const getAllProducts = async (req: Request, res: Response) => {
-    res.json("DESDE GET");
+    try{
+        const products = await Product.findAll({
+            order: [
+                ["id", "DESC"]
+            ],
+            attributes: { exclude: ["createdAt", "updatedAt", "availability"] }
+        });
+        res.json({ data: products });
+    } catch (err) {
+        console.log(err);
+    }
+}
+
+export const getProductById = async (req: Request, res: Response) => {
+    try{
+        const { id } = req.params;
+        const product = await Product.findByPk(id);
+        if(!product) return res.status(404).json({error:"Producto no encontrado."});
+        res.json({ data: product });
+    } catch (err) {
+        console.log(err);
+    }
 }
 
 export const createProduct = async (req: Request, res: Response) => {
-    await check("name").notEmpty().withMessage("El nombre del producto no puede ir vacío").run(req);
-    await check("price")
-        .isNumeric().withMessage("El valor no es numérico.")
-        .notEmpty().withMessage("EL precio del producto no puede estar vacío.")
-        .custom(value => value > 0).withMessage("El precio no puede estar vacío o valor 0")
-        .run(req);
-
-    let errors = validationResult(req);
-    if (!errors.isEmpty()) {
-        return res.status(400).json({ errors: errors.array() });
+    try {
+        const product = await Product.create(req.body);
+        res.json({ data: product });
+    } catch (err){
+        console.log(err);
     }
-
-    const product = await Product.create(req.body);
-    res.json({ data: product });
 }
 
 export const replaceProduct = async (req: Request, res: Response) => {
-    res.json("DESDE PUT");
+    try{
+        const { id } = req.params;
+        const product = await Product.findByPk(id);
+        if(!product) return res.status(404).json({error:"Producto no encontrado."});
+        await product.update(req.body);
+        await product.save();
+        res.json({ data: product });
+    } catch (err) {
+        console.log(err);
+    }
 }
 
 export const updateProduct = async (req: Request, res: Response) => {
