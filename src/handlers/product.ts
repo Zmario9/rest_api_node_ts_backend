@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import Product from "../models/Product.model";
+import { checkIfProductExists } from "../services/validators";
 
 export const getAllProducts = async (req: Request, res: Response) => {
     try {
@@ -40,8 +41,10 @@ export const createProduct = async (req: Request, res: Response) => {
 
 export const replaceProduct = async (req: Request, res: Response) => {
     try {
-        const { id } = req.params;
-        const product = await Product.findByPk(id);
+        // const { id } = req.params;
+        // const product = await Product.findByPk(id);
+        // if (!product) return res.status(404).json({ error: "Producto no encontrado." });
+        const product = await checkIfProductExists(req);
         if (!product) return res.status(404).json({ error: "Producto no encontrado." });
         await product.update(req.body);
         await product.save();
@@ -53,10 +56,12 @@ export const replaceProduct = async (req: Request, res: Response) => {
 
 export const updateAvailability = async (req: Request, res: Response) => {
     try {
-        const { id } = req.params;
-        const product = await Product.findByPk(id);
+        // const { id } = req.params;
+        // const product = await Product.findByPk(id);
+        // if (!product) return res.status(404).json({ error: "Producto no encontrado." });
+        const product = await checkIfProductExists(req);
         if (!product) return res.status(404).json({ error: "Producto no encontrado." });
-        product.availability = req.body;
+        product.availability = req.body.availability;
         await product.save();
         res.json({ data: product });
     } catch (err) {
@@ -68,8 +73,3 @@ export const deleteProduct = async (req: Request, res: Response) => {
     res.json("DESDE DELETE");
 }
 
-export async function checkIfExists(req: Request, res: Response) {
-    const { id } = req.params;
-    const product = await Product.findByPk(id);
-    if (!product) return res.status(404).json({ error: "Producto no encontrado." });
-}
