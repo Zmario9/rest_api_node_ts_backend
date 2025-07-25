@@ -23,9 +23,12 @@ router.put("/:id",
     handleInputErrors,
     replaceProduct);
 router.patch("/:id", 
-    body("availability").isBoolean().withMessage("La disponibilidad solo puede ser un booleano"),
+    paramValidationRules,
     handleInputErrors,
     updateAvailability);
-router.delete("/", deleteProduct);
+router.delete("/", 
+    paramValidationRules,
+    handleInputErrors,
+    deleteProduct);
 
 export default router;

@@ -41,9 +41,6 @@ export const createProduct = async (req: Request, res: Response) => {
 
 export const replaceProduct = async (req: Request, res: Response) => {
     try {
-        // const { id } = req.params;
-        // const product = await Product.findByPk(id);
-        // if (!product) return res.status(404).json({ error: "Producto no encontrado." });
         const product = await checkIfProductExists(req);
         if (!product) return res.status(404).json({ error: "Producto no encontrado." });
         await product.update(req.body);
@@ -56,12 +53,10 @@ export const replaceProduct = async (req: Request, res: Response) => {
 
 export const updateAvailability = async (req: Request, res: Response) => {
     try {
-        // const { id } = req.params;
-        // const product = await Product.findByPk(id);
-        // if (!product) return res.status(404).json({ error: "Producto no encontrado." });
         const product = await checkIfProductExists(req);
         if (!product) return res.status(404).json({ error: "Producto no encontrado." });
-        product.availability = req.body.availability;
+        // product.availability = req.body.availability;
+        product.availability = !product.dataValues.availability;
         await product.save();
         res.json({ data: product });
     } catch (err) {
@@ -70,6 +65,6 @@ export const updateAvailability = async (req: Request, res: Response) => {
 }
 
 export const deleteProduct = async (req: Request, res: Response) => {
-    res.json("DESDE DELETE");
+    const productToDelete = await checkIfProductExists(req);
 }
 
