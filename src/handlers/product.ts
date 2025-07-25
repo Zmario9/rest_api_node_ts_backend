@@ -1,9 +1,8 @@
 import { Request, Response } from "express";
-import { validationResult } from "express-validator"
 import Product from "../models/Product.model";
 
 export const getAllProducts = async (req: Request, res: Response) => {
-    try{
+    try {
         const products = await Product.findAll({
             order: [
                 ["id", "DESC"]
@@ -17,10 +16,10 @@ export const getAllProducts = async (req: Request, res: Response) => {
 }
 
 export const getProductById = async (req: Request, res: Response) => {
-    try{
+    try {
         const { id } = req.params;
         const product = await Product.findByPk(id);
-        if(!product) return res.status(404).json({error:"Producto no encontrado."});
+        if (!product) return res.status(404).json({ error: "Producto no encontrado." });
         res.json({ data: product });
     } catch (err) {
         console.log(err);
@@ -29,18 +28,21 @@ export const getProductById = async (req: Request, res: Response) => {
 
 export const createProduct = async (req: Request, res: Response) => {
     try {
-        const product = await Product.create(req.body);
-        res.json({ data: product });
-    } catch (err){
+        const { name, id } = req.body;
+        const productNameExist = await Product.findOne({ where: { name: name } });
+        if (productNameExist) return res.status(409).json({ error: "Ya existe un producto con este nombre." });
+        const newProduct = await Product.create(req.body);
+        res.json({ data: newProduct });
+    } catch (err) {
         console.log(err);
     }
 }
 
 export const replaceProduct = async (req: Request, res: Response) => {
-    try{
+    try {
         const { id } = req.params;
         const product = await Product.findByPk(id);
-        if(!product) return res.status(404).json({error:"Producto no encontrado."});
+        if (!product) return res.status(404).json({ error: "Producto no encontrado." });
         await product.update(req.body);
         await product.save();
         res.json({ data: product });
@@ -49,10 +51,25 @@ export const replaceProduct = async (req: Request, res: Response) => {
     }
 }
 
-export const updateProduct = async (req: Request, res: Response) => {
-    res.json("DESDE PATCH");
+export const updateAvailability = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params;
+        const product = await Product.findByPk(id);
+        if (!product) return res.status(404).json({ error: "Producto no encontrado." });
+        product.availability = req.body;
+        await product.save();
+        res.json({ data: product });
+    } catch (err) {
+        console.log(err);
+    }
 }
 
 export const deleteProduct = async (req: Request, res: Response) => {
     res.json("DESDE DELETE");
+}
+
+export async function checkIfExists(req: Request, res: Response) {
+    const { id } = req.params;
+    const product = await Product.findByPk(id);
+    if (!product) return res.status(404).json({ error: "Producto no encontrado." });
 }
