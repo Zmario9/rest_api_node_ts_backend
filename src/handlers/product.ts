@@ -41,11 +41,11 @@ export const createProduct = async (req: Request, res: Response) => {
 
 export const replaceProduct = async (req: Request, res: Response) => {
     try {
-        const product = await checkIfProductExists(req);
-        if (!product) return res.status(404).json({ error: "Producto no encontrado." });
-        await product.update(req.body);
-        await product.save();
-        res.json({ data: product });
+        const productToReplace = await checkIfProductExists(req);
+        if (!productToReplace) return res.status(404).json({ error: "Producto no encontrado." });
+        await productToReplace.update(req.body);
+        await productToReplace.save();
+        res.json({ data: productToReplace });
     } catch (err) {
         console.log(err);
     }
@@ -53,12 +53,12 @@ export const replaceProduct = async (req: Request, res: Response) => {
 
 export const updateAvailability = async (req: Request, res: Response) => {
     try {
-        const product = await checkIfProductExists(req);
-        if (!product) return res.status(404).json({ error: "Producto no encontrado." });
+        const productToPatch = await checkIfProductExists(req);
+        if (!productToPatch) return res.status(404).json({ error: "Producto no encontrado." });
         // product.availability = req.body.availability;
-        product.availability = !product.dataValues.availability;
-        await product.save();
-        res.json({ data: product });
+        productToPatch.availability = !productToPatch.dataValues.availability;
+        await productToPatch.save();
+        res.json({ data: productToPatch });
     } catch (err) {
         console.log(err);
     }
@@ -66,5 +66,8 @@ export const updateAvailability = async (req: Request, res: Response) => {
 
 export const deleteProduct = async (req: Request, res: Response) => {
     const productToDelete = await checkIfProductExists(req);
+    if (!productToDelete) return res.status(404).json({ error: "Producto no encontrado." });
+    await productToDelete.destroy();
+    res.json({data: "Producto eliminado correctamente"});
 }
 

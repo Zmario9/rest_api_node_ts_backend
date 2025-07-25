@@ -26,7 +26,7 @@ router.patch("/:id",
     paramValidationRules,
     handleInputErrors,
     updateAvailability);
-router.delete("/", 
+router.delete("/:id", 
     paramValidationRules,
     handleInputErrors,
     deleteProduct);
