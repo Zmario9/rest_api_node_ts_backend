@@ -33,7 +33,7 @@ export const createProduct = async (req: Request, res: Response) => {
         const productNameExist = await Product.findOne({ where: { name: name } });
         if (productNameExist) return res.status(409).json({ error: "Ya existe un producto con este nombre." });
         const newProduct = await Product.create(req.body);
-        res.json({ data: newProduct });
+        res.status(201).json({ data: newProduct });
     } catch (err) {
         console.log(err);
     }

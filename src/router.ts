@@ -1,5 +1,4 @@
 import { Router } from "express";
-import { body } from "express-validator";
 import { productValidationRules, paramValidationRules, exactBodyFieldsRules } from "./services/validators";
 import { createProduct, replaceProduct, updateAvailability, deleteProduct, getAllProducts, getProductById } from "./handlers/product";
 import { handleInputErrors } from "./middleware";
@@ -12,13 +11,13 @@ router.get("/:id",
     handleInputErrors,
     getProductById);
 router.post("/",
-    productValidationRules,
+    // productValidationRules,
     exactBodyFieldsRules,
     handleInputErrors,
     createProduct);
 router.put("/:id",
     paramValidationRules,
-    productValidationRules,
+    // productValidationRules,
     exactBodyFieldsRules,
     handleInputErrors,
     replaceProduct);
