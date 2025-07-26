@@ -12,7 +12,11 @@ export const getAllProducts = async (req: Request, res: Response) => {
         });
         res.json({ data: products });
     } catch (err) {
-        console.log(err);
+        //console.log(err);
+        res.status(500).json({
+            error: "Se ha dado con un error en el servidor.",
+            description: err
+        });
     }
 }
 
@@ -23,7 +27,10 @@ export const getProductById = async (req: Request, res: Response) => {
         if (!product) return res.status(404).json({ error: "Producto no encontrado." });
         res.json({ data: product });
     } catch (err) {
-        console.log(err);
+        res.status(500).json({
+            error: "Se ha dado con un error en el servidor.",
+            description: err
+        });
     }
 }
 
@@ -35,7 +42,10 @@ export const createProduct = async (req: Request, res: Response) => {
         const newProduct = await Product.create(req.body);
         res.status(201).json({ data: newProduct });
     } catch (err) {
-        console.log(err);
+        res.status(500).json({
+            error: "Se ha dado con un error en el servidor.",
+            description: err
+        });
     }
 }
 
@@ -47,7 +57,10 @@ export const replaceProduct = async (req: Request, res: Response) => {
         await productToReplace.save();
         res.json({ data: productToReplace });
     } catch (err) {
-        console.log(err);
+        res.status(500).json({
+            error: "Se ha dado con un error en el servidor.",
+            description: err
+        });
     }
 }
 
@@ -60,14 +73,24 @@ export const updateAvailability = async (req: Request, res: Response) => {
         await productToPatch.save();
         res.json({ data: productToPatch });
     } catch (err) {
-        console.log(err);
+        res.status(500).json({
+            error: "Se ha dado con un error en el servidor.",
+            description: err
+        });
     }
 }
 
 export const deleteProduct = async (req: Request, res: Response) => {
-    const productToDelete = await checkIfProductExists(req);
-    if (!productToDelete) return res.status(404).json({ error: "Producto no encontrado." });
-    await productToDelete.destroy();
-    res.json({data: "Producto eliminado correctamente"});
+    try {
+        const productToDelete = await checkIfProductExists(req);
+        if (!productToDelete) return res.status(404).json({ error: "Producto no encontrado." });
+        await productToDelete.destroy();
+        res.json({ data: "Producto eliminado correctamente" });
+    } catch (err) {
+        res.status(500).json({
+            error: "Se ha dado con un error en el servidor.",
+            description: err
+        });
+    }
 }
 
