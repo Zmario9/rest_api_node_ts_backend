@@ -21,11 +21,11 @@ router.put("/:id",
     exactBodyFieldsRules,
     handleInputErrors,
     replaceProduct);
-router.patch("/:id", 
+router.patch("/:id",
     paramValidationRules,
     handleInputErrors,
     updateAvailability);
-router.delete("/:id", 
+router.delete("/:id",
     paramValidationRules,
     handleInputErrors,
     deleteProduct);
