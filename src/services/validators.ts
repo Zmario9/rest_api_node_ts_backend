@@ -8,7 +8,6 @@ export const productValidationRules = [
         .isNumeric().withMessage("El valor no es numérico.")
         .notEmpty().withMessage("EL precio del producto no puede estar vacío.")
         .custom(value => value > 0).withMessage("El precio debe ser mayor a 0"),
-    body("availability").isBoolean().withMessage("El valor de disponibilidad no puede ser no booleano.")
 ];
 
 export const exactBodyFieldsRules = [

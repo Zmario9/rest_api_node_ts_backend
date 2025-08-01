@@ -1,4 +1,5 @@
 import swaggerJSDoc from "swagger-jsdoc";
+import { SwaggerUiOptions } from "swagger-ui-express";
 
 const options: swaggerJSDoc.Options = {
     swaggerDefinition: {
@@ -19,4 +20,20 @@ const options: swaggerJSDoc.Options = {
 }
 
 const swaggerSpec = swaggerJSDoc(options);
+const swaggerUiOptions: SwaggerUiOptions = {
+    customCss: `
+        .topbar-wrapper .link {
+            content: url("https://remarkable-rabanadas-2b180d.netlify.app/healthyapple.svg");
+            height: 50px;
+            max-width: 50px !important;
+        }
+        .swagger-ui .topbar {
+            background-color: #6E5200
+        }
+    `,
+    customSiteTitle: "Documentación de la REST api Express / TypeScript"
+}
 export default swaggerSpec;
+export {
+    swaggerUiOptions
+}
