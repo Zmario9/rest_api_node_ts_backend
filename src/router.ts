@@ -1,7 +1,8 @@
 import { Router } from "express";
-import { productValidationRules, paramValidationRules, exactBodyFieldsRules } from "./services/validators";
+import { productValidationRules, paramValidationRules, productUpdateValidationRules } from "./services/validators";
 import { createProduct, replaceProduct, updateAvailability, deleteProduct, getAllProducts, getProductById } from "./handlers/product";
 import { handleInputErrors } from "./middleware";
+import { checkExact } from "express-validator";
 
 const router = Router();
 
@@ -121,7 +122,7 @@ router.get("/:id",
  */
 router.post("/",
     // productValidationRules,
-    exactBodyFieldsRules,
+    checkExact(productValidationRules),
     handleInputErrors,
     createProduct);
 
@@ -170,9 +171,9 @@ router.post("/",
  *                         
  */
 router.put("/:id",
-    paramValidationRules,
+    paramValidationRules,  
     // productValidationRules,
-    exactBodyFieldsRules,
+    [...paramValidationRules, ...productUpdateValidationRules],
     handleInputErrors,
     replaceProduct);
 

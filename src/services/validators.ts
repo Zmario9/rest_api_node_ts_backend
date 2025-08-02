@@ -10,16 +10,29 @@ export const productValidationRules = [
         .custom(value => value > 0).withMessage("El precio debe ser mayor a 0"),
 ];
 
-export const exactBodyFieldsRules = [
-    checkExact(productValidationRules)
+export const productUpdateValidationRules = [
+    ...productValidationRules,
+    body("availability")
+        .notEmpty()
+        .withMessage("La disponibilidad no puede ir vacía")
+        .isBoolean()
+        .withMessage("La disponibilidad debe ser un valor booleano"),
 ];
+
+// export const exactBodyFieldsRulesForUpdating = [
+//     checkExact(productUpdateValidationRules)
+// ];
+
+// export const exactBodyFieldsRules = [
+//     checkExact(productValidationRules)
+// ];
 
 
 export const paramValidationRules = [
     param("id")
         .isInt()
         .withMessage("El ID debe ser sólo un número entero."),
-]
+];
 
 export async function checkIfProductExists(req: Request) {
     const { id } = req.params;
